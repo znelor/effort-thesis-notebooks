@@ -1,27 +1,27 @@
 # Result notebooks
 
-30 November 2026. One notebook per section of the thesis that reports results. Each notebook holds the text of the section, the scripts and output files its numbers come from, a table that puts every printed value next to the computed one, and the code of its figures.
+3 December 2026. One notebook per section of the thesis that reports results. Each notebook holds the text of the section as it stands in the thesis document on that day, with its section and figure numbers, the scripts and output files its numbers come from, a table that puts every printed value next to the computed one, and the code of its figures.
 
 Every notebook starts with `from thesis_lib import *`. `thesis_lib.py` is the only shared file: paths and plot style, the loaders for the data and the saved model output, and the call of the R and Python scripts.
 
-| Notebook | Thesis | Scripts in `2_analysis/models/` | Figures |
+| Notebook | Thesis | Scripts in `2_analysis/models/` | Figures (number in the thesis, script) |
 |---|---|---|---|
-| `01_calibration` | Results, Calibration | (`upstream/analysis.R`) | calibration |
-| `02_choices` | Results, Choices | `upstream/analysis.R` | |
-| `03_reward_and_effort_H1_H2` | Results, Reward and effort | `upstream/analysis.R`, `upstream/cost_model_ladder.R`, `results_v5_m1_person.R`, `results_v5_shape.R` | m1_observed, m1_effects |
-| `04_cost_of_effort_H3` | Results, The cost of effort, with Noise, Baseline, Robustness, Task order | `upstream/analysis.R`, `choice_consistency.R`, `results_v5_shape.R`, `results_v5_models.R`, `upstream/effort_metrics_checks.R`, `hl_combined_cost.R`, `comment_checks.R` | cost_line |
-| `05_what_a_level_changed` | Results, What a level changed | `results_v5_extras.py` | level_changed |
-| `06_felt_effort` | Results, Felt effort | `upstream/analysis.R`, `upstream/effort_metrics_checks.R`, `results_v5_models.R` | rating_model, rating_boxplot, rating_individuals, felt_effort |
-| `07_fatigue` | Results, Fatigue | `upstream/analysis.R`, `results_v5_models.R`, `results_v5_extras.py` | fatigue_tertiles, fatigue_course, fatigue_position, fatigue_task_switch |
-| `08_shape_of_the_cost` | Results, The shape of the cost; Appendix A, all "Cost shape" paragraphs | `upstream/cost_model_ladder.R`, `results_v5_shape*.R`, `results_v5_models.R`, `hl_combined_cost.R`, `comment_checks.R`, `role_check_simulation.R`, `results_v5_shape_person_measures.py` | cost_shape, cost_shape_weights, cost_shape_person, fit_grid, choice_heatmap |
-| `09_ceiling` | Results, Ceiling | none (from the data) | ceiling |
-| `10_model_overview_and_participant_measures` | Appendix A, body measures and calibration doubts | `results_v5_models.R` | model_overview_full, body_measures |
-| `11_time_and_intensity` | Appendix C, time and intensity | `time_intensity_prices.R` | time_intensity_prices |
-| `12_response_times` | Appendix C, Response times | `choice_response_times.py` | |
-| `13_exchange_rates_per_participant` | Appendix C, Exchange rates per participant | `person_k_per_task.R`, `comment_checks.R` | cost_per_person |
-| `14_fatigue_item` | Appendix C, What the fatigue item measured | none (from the data) | |
-| `15_hewitt_reanalysis` | Appendix A, same pattern in other data | `upstream/hewitt_models.R` (data in the main project) | |
-| `16_sample_vs_population` | Methods, Participants | `reference_population.py` | sample_vs_population |
+| `01_calibration` | Results 3.1, calibration | (`upstream/analysis.R`) | 3.1 `calibration` |
+| `02_choices` | Results 3.2, choices | `upstream/analysis.R` |  |
+| `03_reward_and_effort_H1_H2` | Results 3.3, reward and effort (H1, H2) | `upstream/analysis.R`, `upstream/cost_model_ladder.R`, `results_v5_m1_person.R`, `results_v5_shape.R` | 3.2 `m1_observed` |
+| `04_cost_of_effort_H3` | Results 3.4, cost of effort (H3); Appendix A.1, Noise, Baseline, Robustness, Task order | `upstream/analysis.R`, `choice_consistency.R`, `results_v5_shape.R`, `results_v5_models.R`, `upstream/effort_metrics_checks.R`, `hl_combined_cost.R`, `comment_checks.R` | 3.3 `cost_line` |
+| `05_what_a_level_changed` | Results 3.5, time and force per level | `results_v5_extras.py` | 3.4 `level_changed` |
+| `06_felt_effort` | Results 3.6, effort ratings | `upstream/analysis.R`, `upstream/effort_metrics_checks.R`, `results_v5_models.R` | 3.5 `rating_model`, A.3 `rating_boxplot`, A.4 `rating_individuals`, A.5 `felt_effort` |
+| `07_fatigue` | Results 3.7, fatigue | `upstream/analysis.R`, `results_v5_models.R`, `results_v5_extras.py` | 3.6 `fatigue_tertiles`, A.6 `fatigue_course`, A.7 `fatigue_position`, A.8 `fatigue_task_switch` |
+| `08_shape_of_the_cost` | Results 3.9, shape of the cost; Appendix A.1, all "Cost shape" paragraphs but the reanalysis | `upstream/cost_model_ladder.R`, `results_v5_shape*.R`, `results_v5_models.R`, `hl_combined_cost.R`, `comment_checks.R`, `role_check_simulation.R`, `results_v5_shape_person_measures.py` | 3.8 `cost_shape`, A.9 `cost_shape_weights`, A.10 `cost_shape_person`, A.11 `choice_heatmap`, A.12 `fit_grid` |
+| `09_ceiling` | Results 3.8, ceiling | none (from the data) | 3.7 `ceiling` |
+| `10_model_overview_and_participant_measures` | Appendix A.1, body measures and calibration doubts | `results_v5_models.R` | A.13 `model_overview_full`, A.2 `body_measures` |
+| `11_time_and_intensity` | Appendix C.1, time and intensity | `time_intensity_prices.R` | C.1 `time_intensity_prices` |
+| `12_response_times` | Appendix C.2, response times | `choice_response_times.py` |  |
+| `13_exchange_rates_per_participant` | Appendix C.3, exchange rates per participant | `person_k_per_task.R`, `comment_checks.R` | A.1 `cost_per_person` |
+| `14_fatigue_item` | Appendix C.4, fatigue rating and final questionnaire | none (from the data) |  |
+| `15_hewitt_reanalysis` | Appendix A.1, reanalysis of published data | `upstream/hewitt_models.R` (data in the main project) |  |
+| `16_sample_vs_population` | Methods 2.1, participants | `reference_population.py` | 2.1 `sample_vs_population` |
 
 ## Saved output and refits
 
@@ -46,4 +46,4 @@ Some output files have no script in this folder; they were written in the main p
 cd 8_notebooks && for f in *.ipynb; do python3 -m nbconvert --to notebook --execute --inplace "$f"; done
 ```
 
-About one minute. The figure code in the notebooks is a copy of the files in `2_analysis/figures/`; the notebooks draw the figures and write no image files. `build_all.sh` and the results document do not use this folder.
+About one minute. The figure code in the notebooks is a copy of the files in `2_analysis/figures/`. The models are named as in the thesis (choice model or linear-cost model, rating model, fatigue model); the output files and the R scripts keep the keys `M1`, `M0` and `M2`. The notebooks draw the figures and write no image files. `build_all.sh` and the results document do not use this folder.

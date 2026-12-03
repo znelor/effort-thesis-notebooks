@@ -49,7 +49,7 @@ X_EXTRA_EFFORT = 'Extra effort (points)'
 Y_RATING = 'Effort rating (1 to 100)'
 Y_FATIGUE = 'Fatigue (z within participant)'
 K_UNIT = 'coins per 10 points'
-Y_FIT = 'Fit gain over M1'
+Y_FIT = 'Fit gain over the linear-cost model'
 
 plt.rcParams.update({'font.size': 11, 'axes.titlesize': 12, 'axes.titleweight': 'bold', 'axes.titlelocation': 'left',
                      'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'axes.axisbelow': True,
@@ -60,7 +60,7 @@ plt.rcParams.update({'font.size': 11, 'axes.titlesize': 12, 'axes.titleweight': 
 # script (in 2_analysis/models) -> the files it writes to 2_analysis/model_output, and how long a run takes.
 # 'here': False means the script reads files that are not in this folder (they are in the main project), so refit() refuses it.
 SCRIPTS = {
-    'upstream/analysis.R':             dict(writes=['results.json', 'table1_calibration.csv', 'model_output.txt'], minutes='several', note='M0, M1, M2 and the robustness models; needs lmerTest, emmeans, ggplot2, patchwork. Also writes its own plots into the output folder.'),
+    'upstream/analysis.R':             dict(writes=['results.json', 'table1_calibration.csv', 'model_output.txt'], minutes='several', note='rating model, choice model, fatigue model and the robustness models; needs lmerTest, emmeans, ggplot2, patchwork. Also writes its own plots into the output folder.'),
     'upstream/cost_model_ladder.R':    dict(writes=['cost_model_ladder.json', 'cost_model_ladder_predictions.csv'], minutes='15 to 30'),
     'upstream/effort_metrics_checks.R': dict(writes=['effort_metrics_checks.json'], minutes='several'),
     'results_v5_models.R':             dict(writes=['results_v5_models.json', 'results_v5_fatigue_thirds.csv'], minutes='several'),
@@ -235,7 +235,7 @@ def check(rows):
 # ---------------------------------------------------------------- data, read once
 @lru_cache
 def results():
-    """results.json: the main analysis (M0, M1, M2 and robustness models). Values of record."""
+    """results.json: the main analysis (rating model, choice model, fatigue model and robustness models). Values of record."""
     return json.loads(RESULTS_JSON.read_text())
 
 
@@ -291,7 +291,7 @@ def models():
     """Model overview (results_v5_models.R). Where the thesis reports a value of record from another script,
     that value replaces the local refit, so that every figure shows the same number as the text."""
     J = json.loads((OUT / 'results_v5_models.json').read_text()); M = J['models']
-    r = results()['M1']['ratio']                                     # M1: 1.55 [1.09, 2.21]
+    r = results()['M1']['ratio']                                     # choice model: 1.55 [1.09, 2.21]
     M['m1']['ratio'].update({'k_tap': r[0], 'k_grip': r[3], 'ratio': r[6], 'lo': r[7], 'hi': r[8], 'p': r[10]})
     r = results()['R1']['ratio']                                     # felt effort
     M['felt']['ratio'].update({'ratio': r[6], 'lo': r[7], 'hi': r[8], 'p': r[10]})
