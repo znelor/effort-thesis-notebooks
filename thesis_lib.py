@@ -45,7 +45,7 @@ ORDER_NAME = {'tap_first': 'Tap first', 'grip_first': 'Grip first'}
 
 Y_CHOICE = 'Harder option chosen (%)'
 X_LEVEL = 'Effort level (% of capacity)'
-X_EXTRA_EFFORT = 'Extra effort (points)'
+X_EXTRA_EFFORT = 'Additional effort (points)'
 Y_RATING = 'Effort rating (1 to 100)'
 Y_FATIGUE = 'Fatigue (z within participant)'
 K_UNIT = 'coins per 10 points'
