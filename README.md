@@ -2,6 +2,8 @@
 
 9 December 2026. One notebook per section of the thesis that reports results. Each notebook holds the text of the section as it stands in the thesis document on that day, with its section and figure numbers, the scripts and output files its numbers come from, a table that puts every printed value next to the computed one, and the code of its figures.
 
+To analyse **your own data** from the effort app, use [`effort_analysis/`](effort_analysis/README.md): one command that takes the folder with the data and writes a report. It runs on its own and covers the analyses of the thesis, one section each. The notebooks below document the results of the thesis as reported and need the files of the thesis project.
+
 Every notebook starts with `from thesis_lib import *`. `thesis_lib.py` is the only shared file: paths and plot style, the loaders for the data and the saved model output, and the call of the R and Python scripts.
 
 | Notebook | Thesis | Scripts in `2_analysis/models/` | Figures (number in the thesis, script) |
